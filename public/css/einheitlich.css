@@ -389,3 +389,9 @@ main .elementor-element-a0516f5 .elementor-element-b3fcb25 { padding-bottom: 0 !
 main .elementor-element-571466b { margin-top: 0 !important; }
 /* Links im Text des dunklen FAQ-Bereichs: weiß und unterstrichen (Lila auf Dunkellila hätte zu wenig Kontrast) */
 main .elementor-element-a0516f5 .elementor-widget-text-editor a:not(.elementor-button) { color: #fff !important; text-decoration: underline !important; }
+
+/* Startseite: Einstieg unter dem Hero („Starke Marken. …“) als großes Statement (12/2026) */
+main .elementor-12253 .elementor-element-dfa1594 h2.elementor-heading-title { font-size: clamp(2.5rem, 1.2rem + 4.4vw, 4.75rem) !important; line-height: 1.05 !important; letter-spacing: -0.015em; }
+main .elementor-12253 .elementor-element-fd53d5e, main .elementor-12253 .elementor-element-fd53d5e p { font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem) !important; line-height: 1.55 !important; }
+main .elementor-12253 .elementor-element-fd53d5e p { max-width: 46ch; }
+main .elementor-12253 .elementor-element-dfa1594 { margin-bottom: 1.5rem; }
