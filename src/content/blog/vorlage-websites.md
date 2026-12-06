@@ -9,8 +9,8 @@ dachzeile: "Websites & SEO"
 referenzen: ["karriereseite-stadt-waldeck", "website-relaunch-fuer-kkd-gmbh-essen", "website-relaunch-wirtschaftsfoerderung-waldeck-frankenberg", "website-vierbeiner-reha-zentrum", "cocktailchef-franchise-website", "webprojekt-fotoproduktion-jowa"]
 schlagworte: ["website", "webdesign", "seo"]
 platzierung: []
-bild: "/wp-content/uploads/2025/11/website_relaunch_kkd_essen.jpg"
-bildAlt: "Website der KKD GmbH aus Essen auf Laptop und Smartphone"
+bild: "/media/websites-mockups.jpg"
+bildAlt: "Zwei von thinkfox gebaute Websites auf Tablets: Karriereseite einer Klinik und ein Onlineshop"
 einleitung: "Eure Website soll Anfragen und Bewerbungen bringen, nicht nur gut aussehen. Wir planen sie, schreiben die Texte, bauen sie und kümmern uns danach um Technik und Sichtbarkeit."
 seo: {"titel": "Webdesign Nordhessen: Websites für den Mittelstand | thinkfox", "beschreibung": "Webdesign aus Nordhessen: Konzept, Texte, Umsetzung in WordPress, SEO und Wartung aus einer Hand. Persönlich betreut aus dem Edertal.", "fokusKeyword": "Webdesign Nordhessen", "lesedauer": "4 Minuten"}
 legacy: false
