@@ -75,7 +75,22 @@ function faqHtml(titel: string, fragen: { frage: string; antwort: string }[]): s
 </section>`;
 }
 
-function anfrage(o: { titel: string; text: string; button: string; link: string }): string {
+type Person = { name: string; rolle: string; bild?: string; telefon?: string };
+
+function anfrage(o: { titel: string; text: string; button: string; link: string }, person?: Person): string {
+  if (person) {
+    const tel = person.telefon ? `<a class="tf-anfrage__tel" href="tel:${esc(person.telefon.replace(/[^+\d]/g, '').replace(/^0/, '+49'))}">${esc(person.telefon)}</a>` : '';
+    const foto = person.bild
+      ? wpImg(person.bild, { size: 'medium', alt: '', cls: 'tf-anfrage__foto' })
+      : `<span class="tf-anfrage__foto tf-anfrage__foto--leer" aria-hidden="true">${esc(person.name.split(/\s+/).map((t) => t[0]).join('').slice(0, 2))}</span>`;
+    return `<aside class="tf-anfrage tf-anfrage--person" aria-labelledby="tf-anfrage-titel">
+  <div class="tf-anfrage__innen tf-anfrage__innen--person">
+    <div class="tf-anfrage__text"><h2 id="tf-anfrage-titel" class="tf-anfrage__titel">${esc(o.titel)}</h2><p>${esc(o.text)}</p>
+      <p class="tf-anfrage__knopf">${knopf(o.button, o.link, 'rahmen')}</p></div>
+    <div class="tf-anfrage__person">${foto}<p><strong>${esc(person.name)}</strong>${person.rolle ? `<span>${esc(person.rolle)}</span>` : ''}${tel}</p></div>
+  </div>
+</aside>`;
+  }
   return `<aside class="tf-anfrage" aria-labelledby="tf-anfrage-titel">
   <div class="tf-huelle tf-anfrage__innen">
     <div><h2 id="tf-anfrage-titel" class="tf-anfrage__titel">${esc(o.titel)}</h2><p>${esc(o.text)}</p></div>
@@ -83,6 +98,9 @@ function anfrage(o: { titel: string; text: string; button: string; link: string 
   </div>
 </aside>`;
 }
+
+/** Standard-Ansprechpartner im Abschluss der Leistungsseiten (Vorlage), überschreibbar per Feld `ansprechpartner` */
+const ANSPRECHPARTNER: Person = { name: 'Marcus Brauer', rolle: 'Euer Ansprechpartner', telefon: '05623 9737793' };
 
 /** Themen für „Weitere …“: Alle Blogbeiträge haben dieselbe Kategorie – ohne Themenbezug bekämen sonst immer
  *  die drei neuesten Beiträge alle internen Links (und rankten statt der Leistungsseiten). */
@@ -324,6 +342,59 @@ async function leistungSeite(p: Blog, text: string, faq: string, cta: { titel: s
       : '';
   // Foto-Kopf hell (nach links in Weiß ausgeblendet, lila Schrift)
   const hell = !d.kopfVideo && Boolean(d.bild);
+
+  // ---- Vorlage (Feld `kreise` gesetzt): Kopf → Leistungen als Kreise → Projekte → Abschnitte → Kosten → FAQ → Abschluss mit Person
+  if (d.kreise) {
+    const ohneP = async (t: string) => (await markdown(t)).trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1');
+    const eintraege = await Promise.all(d.kreise.eintraege.map(async (k, i) => `<li class="tf-kreise__eintrag">
+          <h3 class="tf-kreise__kreis" id="tf-kreis-${i + 1}"><span>${esc(k.name)}</span></h3>
+          <span class="tf-kreise__pfeil" aria-hidden="true"><svg viewBox="0 0 24 48"><path d="M12 2v40M3 33l9 10 9-10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="tf-kreise__text" id="tf-kreis-text-${i + 1}"><p>${await ohneP(k.text)}</p>${k.link ? `<p class="tf-kreise__mehr"><a href="${esc(k.link)}">Mehr zu ${esc(k.name)}</a></p>` : ''}</div>
+        </li>`));
+    const kreise = `<section class="tf-lkreise" aria-labelledby="tf-lkreise-titel">
+    <div class="tf-lkreise__innen">
+      <div class="tf-lkreise__kopf">
+        <h2 id="tf-lkreise-titel" class="tf-lkreise__titel">${esc(d.kreise.titel)}</h2>
+        ${d.kreise.text ? `<div class="tf-lkreise__text">${await markdown(d.kreise.text)}</div>` : ''}
+        <p class="tf-lkreise__knopf">${knopf(cta.button, cta.link, 'rahmen')}</p>
+      </div>
+      <ul class="tf-kreise tf-kreise--${d.kreise.eintraege.length}" role="list" data-tf-kreise>
+        ${eintraege.join('')}
+      </ul>
+    </div>
+  </section>`;
+    const k = d.kosten;
+    const kosten = k ? `<div class="tf-lkosten">
+      <div class="tf-text tf-lkosten__text"><h2>${esc(k.titel)}</h2>${k.text ? await markdown(k.text) : ''}</div>
+      ${k.preise.length ? `<ul class="tf-lkosten__preise" role="list">${k.preise.map((x) => `<li><span class="tf-lkosten__was">${esc(x.was)}</span><strong class="tf-lkosten__preis">${esc(x.preis)}</strong>${x.hinweis ? `<span class="tf-lkosten__hinweis">${esc(x.hinweis)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+      ${k.hinweis || k.link ? `<p class="tf-lkosten__fuss">${esc(k.hinweis)}${k.hinweis && k.link ? ' ' : ''}${k.link ? `<a href="${esc(k.link)}">${esc(k.linkText)}</a>` : ''}</p>` : ''}
+    </div>` : '';
+    const baender = [
+      einleitung.trim() ? `<div class="tf-text tf-leinleitung">${einleitung}</div>` : '',
+      ...abschnitte,
+      kosten,
+      faq,
+    ].filter(Boolean);
+    return `<article class="tf-beitrag tf-beitrag--blog tf-beitrag--leistung tf-beitrag--vorlage">
+  <header class="tf-lkopf${kopfMedium ? ' tf-lkopf--voll' : ''}${hell ? ' tf-lkopf--hell' : ''} tf-lkopf--auf-lila">
+    ${kopfMedium}
+    <div class="tf-lkopf__innen">
+      <div class="tf-lkopf__text">
+        ${d.dachzeile ? `<p class="tf-kopf__marke">${esc(d.dachzeile)}</p>` : ''}
+        <h1 class="tf-kopf__titel">${esc(d.title)}</h1>
+        ${teaserText(d, text) ? `<p class="tf-kopf__teaser">${esc(teaserText(d, text))}</p>` : ''}
+        <p class="tf-lkopf__knopf">${knopf(cta.button, cta.link, kopfMedium && !hell ? 'rahmen' : '')}</p>
+        ${bewertung ? `<p class="tf-lkopf__bewertung"><span class="tf-lkopf__sterne" aria-hidden="true">${'★'.repeat(Math.round(bewertung.sterne))}</span> <strong>${String(bewertung.sterne.toFixed(1)).replace('.', ',')}</strong> bei Google · ${bewertung.anzahl} Bewertungen<span class="tf-sr"> (${String(bewertung.sterne).replace('.', ',')} von 5 Sternen)</span></p>` : ''}
+      </div>
+    </div>
+  </header>
+  ${kreise}
+  ${referenzen}
+  ${baender.map((h, i) => `<section class="tf-labschnitt tf-labschnitt--${i % 2 ? 'hell' : 'weiss'}"><div class="tf-labschnitt__innen">${h}</div></section>`).join('\n  ')}
+  ${anfrage(cta, d.ansprechpartner ? { rolle: '', ...d.ansprechpartner } : ANSPRECHPARTNER)}
+  ${await weitere(p, 'Weitere Beiträge', 'Weiterlesen')}
+</article>`;
+  }
 
   const sektionen = [
     einleitung.trim() ? `<div class="tf-text tf-leinleitung">${einleitung}</div>` : '',

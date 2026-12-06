@@ -323,3 +323,87 @@
   .tf-lref__liste > li { flex-basis: 340px; }
 }
 @media (prefers-reduced-motion: reduce) { .tf-pkachel__bild img { transition: none; } }
+
+/* --- Vorlage Leistungsseite (Feld `kreise`): Leistungen als Kreise wie auf der Startseite, Kosten, Abschluss mit Person ---- */
+.tf-lkopf--auf-lila::after { background: var(--tf-lila); }
+.tf-lkreise { padding: 3.5rem 20px 4rem; background: var(--tf-lila); color: #fff; }
+.tf-lkreise__innen { display: grid; gap: 2.5rem; max-width: 1140px; margin-inline: auto; }
+.tf-beitrag .tf-lkreise__titel { margin: 0 0 1rem; font-size: clamp(1.875rem, 1.35rem + 2.2vw, 2.875rem); font-weight: 700; line-height: 1.12; color: #fff; }
+.tf-lkreise__text { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem); }
+.tf-lkreise__text p { margin: 0 0 1em; }
+.tf-lkreise__text strong { font-weight: 700; }
+.tf-lkreise__knopf { margin: 1.5rem 0 0; }
+.tf-lkreise .tf-knopf:focus-visible, .tf-lkreise a:focus-visible { outline-color: #fff; }
+
+.tf-kreise { --kreis: min(240px, 70vw); display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.tf-kreise__eintrag { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tf-beitrag .tf-kreise__kreis {
+  display: grid; place-items: center; width: var(--kreis); aspect-ratio: 1; margin: 0; padding: 1.25rem; border-radius: 50%;
+  background: #fff; color: var(--tf-lila); font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem); font-weight: 700; line-height: 1.2;
+  hyphens: auto; overflow-wrap: break-word;
+}
+.tf-kreise__kreis button { all: unset; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; cursor: pointer; text-align: center; }
+.tf-kreise__pfeil { display: block; width: 24px; height: 48px; margin: 1.25rem 0 0.75rem; color: #fff; }
+.tf-kreise__pfeil svg { width: 100%; height: 100%; }
+.tf-kreise__text { max-width: 340px; font-size: 1.0625rem; line-height: 1.65; }
+.tf-kreise__text p { margin: 0; }
+.tf-kreise__text strong { font-weight: 700; }
+.tf-kreise__mehr { margin-top: 0.6rem !important; }
+.tf-kreise__mehr a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Handy mit JavaScript: 2×2-Auswahl wie auf der Startseite – ein Tipp auf einen Kreis zeigt seinen Text darunter */
+@media (max-width: 767px) {
+  .tf-kreise.tf-auswahl { --kreis: min(168px, calc((100vw - 54px) / 2)); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+  .tf-kreise.tf-auswahl .tf-kreise__eintrag { display: contents; }
+  .tf-kreise.tf-auswahl .tf-kreise__pfeil { display: none; }
+  .tf-kreise.tf-auswahl .tf-kreise__kreis { justify-self: center; padding: 0; border: 2px solid #fff; background: transparent; color: #fff; font-size: 1.2rem; }
+  .tf-kreise.tf-auswahl .tf-kreise__kreis button { padding: 10px; box-sizing: border-box; }
+  .tf-kreise.tf-auswahl .tf-kreise__kreis.tf-aktiv { background: #fff; color: var(--tf-lila); }
+  .tf-kreise.tf-auswahl .tf-kreise__kreis button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .tf-kreise.tf-auswahl .tf-kreise__text { grid-area: 3 / 1 / 4 / -1; justify-self: center; margin-top: 0.75rem; visibility: hidden; }
+  .tf-kreise.tf-auswahl .tf-kreise__text.tf-aktiv { visibility: visible; }
+}
+
+/* Kosten: Text links, Preis-Kacheln rechts */
+.tf-lkosten { display: grid; gap: 2rem; }
+.tf-lkosten__text > :not(ul):not(ol) { max-width: 860px; }
+.tf-lkosten__preise { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.tf-lkosten__preise li { display: grid; gap: 0.25rem; padding: 1.5rem 1.6rem; border-radius: 18px; background: var(--tf-hell); }
+.tf-labschnitt--hell .tf-lkosten__preise li { background: #fff; }
+.tf-lkosten__was { font-weight: 600; color: var(--tf-text); }
+.tf-lkosten__preis { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); font-weight: 700; line-height: 1.15; color: var(--tf-lila); }
+.tf-lkosten__hinweis { font-size: 0.9375rem; color: var(--tf-grau); }
+.tf-lkosten__fuss { grid-column: 1 / -1; margin: 0; font-size: 0.9375rem; color: var(--tf-grau); }
+.tf-lkosten__fuss a { color: var(--tf-lila-dunkel); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Abschluss mit Ansprechpartner */
+.tf-anfrage--person { padding: 3.5rem 20px; }
+.tf-anfrage__innen--person { max-width: 1140px; margin-inline: auto; display: grid; gap: 2rem; }
+.tf-anfrage__knopf { margin-top: 1.5rem !important; }
+.tf-anfrage__person { display: flex; align-items: center; gap: 1.25rem; }
+.tf-anfrage__person p { display: grid; gap: 0.15rem; margin: 0; }
+.tf-anfrage__person strong { font-size: 1.25rem; }
+.tf-anfrage__foto { flex: none; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; }
+.tf-anfrage__foto--leer { display: grid; place-items: center; background: #fff; color: var(--tf-lila); font-size: 2rem; font-weight: 700; }
+.tf-anfrage__tel { color: #fff !important; font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+.tf-anfrage__tel:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (min-width: 768px) {
+  .tf-lkreise { padding: 5rem 32px 5.5rem; }
+  .tf-kreise { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; row-gap: 3rem; }
+  .tf-lkosten { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 4rem; align-items: start; }
+  .tf-anfrage--person { padding: 4.5rem 32px; }
+  .tf-anfrage__innen--person { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; column-gap: 4rem; }
+}
+@media (min-width: 1025px) {
+  /* wie Startseite: Kreise links in zwei versetzten Spalten, Überschrift und Text rechts */
+  .tf-lkreise { padding-block: 6rem 7rem; }
+  .tf-lkreise__innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 4rem; align-items: center; }
+  .tf-lkreise__kopf { order: 2; }
+  .tf-kreise { --kreis: 272px; align-items: start; padding-bottom: 64px; }
+  .tf-kreise__eintrag:nth-child(even) { position: relative; top: 64px; }
+  .tf-beitrag--vorlage .tf-text ol:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .tf-beitrag--vorlage .tf-text ol:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -71,6 +71,29 @@ const blog = defineCollection({
     referenzen: z.array(z.string()).default([]),
     // nur layout: leistung – Kopf: Showreel (Hochformat) statt Bild, oder zweites Bild als Collage
     kopfVideo: z.boolean().default(false),
+    // nur layout: leistung – Leistungen als Kreise wie auf der Startseite (lila Band, 2–4 Kreise mit Text darunter)
+    kreise: z
+      .object({
+        titel: z.string(),
+        text: z.string().default(''),
+        eintraege: z.array(z.object({ name: z.string(), text: z.string(), link: z.string().optional() })).min(2).max(4),
+      })
+      .optional(),
+    // nur layout: leistung – Preisorientierung („Was kostet …?“) als Kacheln, Hinweis und Link zum Ratgeber
+    kosten: z
+      .object({
+        titel: z.string(),
+        text: z.string().default(''),
+        preise: z.array(z.object({ was: z.string(), preis: z.string(), hinweis: z.string().default('') })).default([]),
+        hinweis: z.string().default(''),
+        link: z.string().optional(),
+        linkText: z.string().default('Mehr zu den Kosten'),
+      })
+      .optional(),
+    // nur layout: leistung – Ansprechpartner im Abschluss (ohne Angabe: Standard aus src/lib/beitrag.ts)
+    ansprechpartner: z
+      .object({ name: z.string(), rolle: z.string().default(''), bild: z.string().optional(), telefon: z.string().optional() })
+      .optional(),
     faq: z
       .object({
         titel: z.string().default(''),
