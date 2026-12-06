@@ -1,7 +1,7 @@
 ---
 title: "Imagefilm erstellen lassen"
-date: "2026-11-28T10:00:00"
-modified: "2026-11-28T10:00:00"
+date: "2026-12-06T10:00:00"
+modified: "2026-12-06T10:00:00"
 kategorien: ["blog"]
 layout: leistung
 dachzeile: "Imagefilm-Agentur"
