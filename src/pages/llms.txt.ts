@@ -29,6 +29,7 @@ seit ${UNTERNEHMEN.foundingDate}. Sitz in ${a.addressLocality} (Landkreis Waldec
 
 - [Externe Marketingabteilung](${SITE}/deine-externe-marketingabteilung-ganzheitliches-marketing-fuer-den-mittelstand/): Strategie, Planung und Umsetzung des gesamten Marketings als feste Partnerin.
 - [Websites, SEO & GEO](${SITE}/professionelle-websites-fuer-den-mittelstand/): Konzeption, Design und Umsetzung von Websites und Karriereseiten, Suchmaschinen- und KI-Sichtbarkeit.
+- [SEO-Agentur Nordhessen: SEO & GEO](${SITE}/seo-agentur-optimierung-nordhessen-sichtbarkeit-fuer-dein-unternehmen/): SEO-Check, technische Optimierung, Inhalte, Google-Unternehmensprofil und Sichtbarkeit in KI-Suchen (GEO).
 - [Social-Media-Betreuung](${SITE}/mehr-aufmerksamkeit-und-reichweite-mit-social-media/): Redaktionsplanung, Produktion, Community und Kampagnen.
 - [Content-Produktion](${SITE}/professionelle-content-produktion-video-foto-social-media-aus-nordhessen/): Imagefilme, Recruitingfilme, Video-Podcasts, Fotoshootings.
 - [Employer Branding & Recruiting](${SITE}/employer-branding-agentur-recruitingfilm-karriereseite/): Recruitingfilme, Karriereseiten mit Google-Jobs-Anbindung, Arbeitsplätze als 360-Grad-Rundgang, Mitarbeiterfotos und Recruiting-Kampagnen.

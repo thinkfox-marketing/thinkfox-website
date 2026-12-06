@@ -65,6 +65,8 @@ const LEISTUNGEN: Record<string, { name: string; serviceType: string }> = {
     { name: 'Externe Marketingabteilung für den Mittelstand', serviceType: 'Marketingberatung und -umsetzung' },
   '/professionelle-websites-fuer-den-mittelstand/':
     { name: 'Webdesign, SEO & GEO für den Mittelstand aus Nordhessen', serviceType: 'Webdesign und Suchmaschinenoptimierung' },
+  '/seo-agentur-optimierung-nordhessen-sichtbarkeit-fuer-dein-unternehmen/':
+    { name: 'SEO & GEO aus Nordhessen', serviceType: 'Suchmaschinenoptimierung' },
   '/mehr-aufmerksamkeit-und-reichweite-mit-social-media/':
     { name: 'Social-Media-Betreuung', serviceType: 'Social-Media-Marketing' },
   '/professionelle-content-produktion-video-foto-social-media-aus-nordhessen/':

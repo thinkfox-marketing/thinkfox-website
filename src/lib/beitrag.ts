@@ -161,7 +161,7 @@ export async function projektSeite(p: Projekt): Promise<string> {
   // Interne Verlinkung: passende Leistungsseite(n) zum Projekt (aus den Kategorien, höchstens zwei)
   const LEISTUNGSSEITE: Record<string, [string, string]> = {
     website: ['/professionelle-websites-fuer-den-mittelstand/', 'Websites für den Mittelstand'],
-    seo: ['/professionelle-websites-fuer-den-mittelstand/', 'Websites für den Mittelstand'],
+    seo: ['/seo-agentur-optimierung-nordhessen-sichtbarkeit-fuer-dein-unternehmen/', 'SEO & GEO'],
     'video-filmproduktion': ['/professionelle-content-produktion-video-foto-social-media-aus-nordhessen/', 'Video- & Content-Produktion'],
     fotoproduktion: ['/professionelle-content-produktion-video-foto-social-media-aus-nordhessen/', 'Video- & Content-Produktion'],
     'video-podcast': ['/professionelle-content-produktion-video-foto-social-media-aus-nordhessen/', 'Video- & Content-Produktion'],
