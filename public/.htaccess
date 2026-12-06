@@ -35,6 +35,7 @@ ErrorDocument 404 /404.html
   # Alte Adressen aus WordPress (Weiterleitungen, auf die noch Links im Inhalt zeigen)
   RewriteRule ^ganzheitliches-marketing-fuer-nachhaltigen-unternehmenserfolg/$ /deine-externe-marketingabteilung-ganzheitliches-marketing-fuer-den-mittelstand/ [R=301,L]
   RewriteRule ^flyer-anzeigen/$ /category/printproduktion/ [R=301,L]
+  RewriteRule ^360-grad-rundgaenge/$ /professionelle-content-produktion-video-foto-social-media-aus-nordhessen/ [R=301,L]
   RewriteRule ^social-media-mehr-reichweite-sichtbarkeit-fuer-dein-unternehmen/$ /social-media-aus-nordhessen-sichtbarkeit-reichweite/ [R=301,L]
   # /refer/ leitete in WordPress auf die Startseite (Ordner wird nicht mehr benötigt)
   RewriteRule ^refer(/.*)?$ / [R=301,L]
