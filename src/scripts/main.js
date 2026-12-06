@@ -9,3 +9,4 @@ import './kacheln.js';
 import './datenschutz.js';
 import './bewertungen.js';
 import './kopf-video.js';
+import './vorlage.js';
