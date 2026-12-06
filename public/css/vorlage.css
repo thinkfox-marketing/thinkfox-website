@@ -8,6 +8,10 @@
   font-family: "Outfit", system-ui, sans-serif; color: var(--v-lila); background: #fff;
 }
 .tf-v *, .tf-v *::before, .tf-v *::after { box-sizing: border-box; }
+/* post-52.css setzt overflow-x: hidden auf html und body – dann haftet position: sticky nicht (Projekt-Stapel,
+   Ablauf-Überschrift). Nur auf Vorlage-Seiten: html sichtbar, body clip (geht an den Viewport, schneidet seitlich ab). */
+html:has(.tf-v) { overflow: visible; }
+html:has(.tf-v) body { overflow-x: clip; } /* wird an den Viewport weitergegeben, schneidet seitlich ab */
 .tf-v img { display: block; max-width: 100%; height: auto; }
 .tf-v p { margin: 0; }
 
@@ -100,38 +104,57 @@
 .tf-v-kosten__fuss a { color: var(--v-lila); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
 .tf-v-zeile--kosten { padding-bottom: 60px; }
 
-/* --- Projekte wie auf der Websites-Seite --------------------------------------------------------- */
-.tf-v-band--projekte { padding-right: 0; overflow: hidden; }
-.tf-v-projekte { display: grid; gap: 32px; }
-.tf-v .tf-v-projekte__titel { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; transform: rotate(-4deg); transform-origin: left center;
+/* --- Projekte als Stapel: Karten bleiben oben haften und schieben sich übereinander (nur CSS sticky) --------- */
+.tf-v-projekte { display: grid; gap: 40px; max-width: 1140px; margin-inline: auto; }
+.tf-v .tf-v-projekte__titel { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin: 0 0 0 8px; transform: rotate(-4deg); transform-origin: left center;
   font-size: clamp(1.886rem, 1.35rem + 2.2vw, 2.875rem); font-weight: 700; line-height: 1.2; color: var(--v-lila); }
 .tf-v-projekte__titel span { padding: 0 0.25em; background: #fff; }
-.tf-v-projekte__reihe { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--v-lila) transparent; padding-bottom: 12px; }
-.tf-v-projekte__liste { display: flex; gap: 10px; margin: 0; padding: 0 20px 0 0; list-style: none; }
-.tf-v-projekte__liste > li { flex: 0 0 min(300px, 78vw); scroll-snap-align: start; }
-.tf-v-kachel { position: relative; display: block; aspect-ratio: 340 / 540; border-radius: 25px; overflow: hidden; background: var(--v-dunkel); color: #fff !important; text-decoration: none !important; }
-.tf-v-kachel__bild, .tf-v-kachel__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tf-v-kachel__bild img { transition: transform 0.4s ease; }
-.tf-v-kachel::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / 0.65)); }
-.tf-v-kachel__titel { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 22px; font-size: 1.4rem; font-weight: 700; line-height: 1.3; }
-.tf-v-kachel:hover .tf-v-kachel__bild img { transform: scale(1.04); }
+/* Flex statt Grid: Bei Grid-Elementen ist die eigene Rasterzelle der Bezugsrahmen für sticky – dann haftet nichts. */
+.tf-v-stapel { display: flex; flex-direction: column; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.tf-v-stapel__karte {
+  position: sticky; top: calc(96px + var(--i) * 14px);
+  display: grid; overflow: hidden; border-radius: 25px; background: #fff; color: var(--v-lila);
+  box-shadow: 0 -2px 24px rgb(59 49 146 / 0.12);
+}
+.tf-v-stapel__bild { order: -1; aspect-ratio: 4 / 3; background: var(--v-hell); }
+.tf-v-stapel__bild img { width: 100%; height: 100%; object-fit: cover; }
+.tf-v-stapel__text { display: grid; align-content: center; gap: 12px; padding: 24px 22px 28px; }
+.tf-v-stapel__text .tf-v-dach { margin: 0; }
+.tf-v .tf-v-stapel__titel { margin: 0; font-size: clamp(1.3125rem, 1.1rem + 0.9vw, 1.625rem); font-weight: 700; line-height: 1.25; }
+.tf-v-stapel__titel a { color: inherit; text-decoration: none; }
+.tf-v-stapel__titel a::after { content: ""; position: absolute; inset: 0; border-radius: 25px; }
+.tf-v-stapel__titel a:focus-visible { outline: none; }
+.tf-v-stapel__karte:has(a:focus-visible) { outline: 3px solid var(--v-dunkel); outline-offset: 3px; }
+.tf-v .tf-v-stapel__auszug { font-size: 17px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tf-v .tf-v-stapel__mehr { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+.tf-v-stapel__mehr .tf-v-knopf__symbol { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .tf-v-stapel__karte:hover .tf-v-stapel__mehr .tf-v-knopf__symbol { transform: translateX(4px); }
+  .tf-v-stapel__karte:hover .tf-v-stapel__titel { text-decoration: underline; text-underline-offset: 0.15em; }
+}
 
-/* --- Google-Bewertungen --------------------------------------------------------------------------- */
+/* --- Ablauf als Linie ----------------------------------------------------------------------------- */
+.tf-v-ablauf { display: grid; gap: 48px; max-width: 1140px; margin-inline: auto; padding-inline: 8px; }
+.tf-v-ablauf__weg { position: relative; }
+.tf-v-ablauf__linie { position: absolute; left: 27px; top: 28px; bottom: 28px; width: 3px; border-radius: 2px; background: rgb(91 78 200 / 0.18); }
+.tf-v-ablauf__fuellung { position: absolute; inset: 0; border-radius: inherit; background: var(--v-lila); transform-origin: top; }
+.tf-v-ablauf__schritte { display: grid; gap: 44px; margin: 0; padding: 0; list-style: none; }
+.tf-v-ablauf__schritt { position: relative; display: grid; grid-template-columns: 56px 1fr; column-gap: 22px; row-gap: 8px; }
+.tf-v-ablauf__nr {
+  grid-row: span 2; display: grid; place-items: center; width: 56px; height: 56px; border: 3px solid var(--v-lila); border-radius: 50%;
+  background: var(--v-lila); color: #fff; font-size: 22px; font-weight: 700; position: relative; z-index: 1;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.tf-v .tf-v-ablauf__titel { align-self: end; margin: 0; padding-top: 4px; font-size: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem); font-weight: 700; line-height: 1.25; color: var(--v-lila); }
+.tf-v-ablauf__text { font-size: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem); line-height: 1.6; }
+.tf-v-ablauf__text strong { font-weight: 700; }
+.tf-v-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* --- Google-Bewertungen: Originalbaustein der Social-Media-Seite (.ti-widget, ergaenzungen.css) ------- */
 .tf-v-zweier { display: grid; gap: 20px; max-width: 1140px; margin-inline: auto; padding-inline: 8px; }
 .tf-v-zweier .tf-v-text { margin-top: 0; }
-.tf-v-bew { display: grid; gap: 24px; max-width: 1140px; margin: 40px auto 0; }
-.tf-v-bew__gesamt { display: grid; justify-items: center; gap: 6px; padding: 10px; text-align: center; color: #000; font-size: 14px; }
-.tf-v-bew__urteil { font-size: 20px; font-weight: 700; text-transform: uppercase; color: #000; }
-.tf-v-sterne { display: inline-flex; gap: 2px; color: #f6bb06; }
-.tf-v-sterne svg { width: 17px; height: 17px; fill: currentColor; }
-.tf-v-bew__gesamt .tf-v-sterne svg { width: 30px; height: 30px; }
-.tf-v-bew__reihe { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--v-lila) transparent; padding: 4px 4px 14px; }
-.tf-v-bew__liste { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.tf-v-bew__karte { flex: 0 0 min(280px, 80vw); scroll-snap-align: start; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: 12px; background: #fff; box-shadow: 1px 4px 10px rgb(0 0 0 / 0.1), 0 0 2px rgb(0 0 0 / 0.05); color: var(--v-text); }
-.tf-v-bew__kopf { display: grid; grid-template-columns: 40px 1fr 20px; gap: 15px; align-items: center; }
-.tf-v-bew__bild { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-.tf-v-bew__name { font-size: 15px; font-weight: 600; line-height: 1.4; }
-.tf-v-bew__text { font-size: 16px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.tf-v-bew { max-width: 1140px; margin: 40px auto 0; }
+.tf-v-bew pre.ti-widget { margin: 0; white-space: normal; font: inherit; }
 
 /* --- FAQ (Dunkellila) ----------------------------------------------------------------------------- */
 .tf-v-band--faq { padding-bottom: 96px; }
@@ -144,20 +167,40 @@
 .tf-v-faq__frage::-webkit-details-marker { display: none; }
 .tf-v-faq__symbol { position: relative; flex: none; width: 15px; height: 15px; margin-left: 4px; }
 .tf-v-faq__symbol::before, .tf-v-faq__symbol::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 1px; background: currentColor; }
-.tf-v-faq__symbol::after { transform: rotate(90deg); transition: transform 0.25s; }
+.tf-v-faq__symbol::after { transform: rotate(90deg); transition: transform 200ms cubic-bezier(0.77, 0, 0.175, 1); }
 .tf-v-faq__eintrag[open] .tf-v-faq__symbol::after { transform: rotate(0deg); }
 .tf-v-faq__antwort { padding: 16px 20px 6px 38px; font-size: 17px; line-height: 1.6; color: #fff; }
 .tf-v-faq__antwort p { margin: 0 0 14.4px; }
 .tf-v-faq__antwort a { color: #fff; text-decoration: underline; }
 
-/* --- Animation (nur mit JavaScript und ohne „Bewegung reduzieren“, src/scripts/vorlage.js) -------- */
+/* --- Animation (nur mit JavaScript und ohne „Bewegung reduzieren“, src/scripts/vorlage.js) --------
+   Werte nach Emil Kowalskis Standards: starke ease-out-Kurve, kurzer Weg, eine Bewegung pro Gruppe. */
+.tf-v { --v-ease-out: cubic-bezier(0.23, 1, 0.32, 1); --v-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
 @media (prefers-reduced-motion: no-preference) {
-  .tf-v-anim [data-tf-einblenden], .tf-v-anim .tf-v-kreise__eintrag, .tf-v-anim .tf-v-preise li { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1); }
-  .tf-v-anim .tf-v-kreise__kreis { transform: scale(0.6); transition: transform 0.8s cubic-bezier(.2,.9,.25,1.15); }
-  .tf-v-anim .tf-v-da, .tf-v-anim .tf-v-da .tf-v-kreise__kreis { opacity: 1; transform: none; }
-  .tf-v-anim [data-tf-zoom] img { transform: scale(var(--zoom, 1)); transition: transform 0.1s linear; will-change: transform; }
+  .tf-v-anim [data-tf-einblenden], .tf-v-anim .tf-v-kreise__eintrag, .tf-v-anim .tf-v-preise li, .tf-v-anim .tf-v-ablauf__schritt {
+    opacity: 0; transform: translateY(20px); transition: opacity 600ms var(--v-ease-out), transform 600ms var(--v-ease-out);
+  }
+  .tf-v-anim .tf-v-da { opacity: 1; transform: none; }
   .tf-v-anim .tf-v-kreise.tf-auswahl .tf-v-kreise__eintrag { opacity: 1; transform: none; }
+  /* Ablauf: Linie füllt sich mit dem Scrollen, Nummern werden gefüllt, sobald die Linie sie erreicht */
+  .tf-v-anim .tf-v-ablauf__fuellung { transform: scaleY(0); }
+  .tf-v-anim .tf-v-ablauf__nr { background: #fff; color: var(--v-lila); }
+  .tf-v-anim .tf-v-ablauf__schritt.tf-v-erreicht .tf-v-ablauf__nr { background: var(--v-lila); color: #fff; }
+  /* Bild-Zoom per Scroll-Timeline (nur CSS); Browser ohne Unterstützung zeigen das Bild ruhig */
+  @supports (animation-timeline: view()) {
+    .tf-v [data-tf-zoom] img { animation: tf-v-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  }
+  /* Projekte: ältere Karten treten beim Überdecken leicht zurück */
+  @supports (animation-timeline: view()) {
+    .tf-v-stapel__karte:not(:last-child) { animation: tf-v-zurueck linear both; animation-timeline: view(); animation-range: exit-crossing 0% exit-crossing 100%; }
+  }
 }
+@keyframes tf-v-zoom { from { transform: scale(0.88); } to { transform: none; } }
+@keyframes tf-v-zurueck { to { transform: scale(0.94); filter: brightness(0.94); } }
+@media (hover: hover) and (pointer: fine) {
+  .tf-v-knopf:active { transform: scale(0.97); }
+}
+.tf-v-knopf { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--v-ease-out, ease-out); }
 
 /* --- Tablet ab 768 px ------------------------------------------------------------------------------ */
 @media (min-width: 768px) {
@@ -183,12 +226,16 @@
   .tf-v-zeile { grid-template-columns: 1fr 1fr; gap: 0; padding-inline: 0; max-width: 1376px; margin-inline: auto; }
   .tf-v-zeile__text { padding-left: 72px; padding-right: 10px; }
   .tf-v-zeile__bild { width: min(100%, 493px); }
-  .tf-v-band--projekte { padding: calc(var(--v-schraege) + 60px) 0 100px 32px; }
-  .tf-v-projekte { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: 20px; align-items: center; }
-  .tf-v .tf-v-projekte__titel { align-items: flex-end; transform-origin: right center; }
-  .tf-v-projekte__liste > li { flex-basis: 340px; }
+  .tf-v-band--projekte { padding: calc(var(--v-schraege) + 80px) 32px 120px; }
+  .tf-v-stapel { gap: 40px; }
+  .tf-v-stapel__karte { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); height: 460px; top: calc(130px + var(--i) * 18px); }
+  .tf-v-stapel__bild { position: relative; order: 0; aspect-ratio: auto; }
+  .tf-v-stapel__bild img { position: absolute; inset: 0; }
+  .tf-v-stapel__text { padding: 48px 48px 48px 56px; gap: 16px; }
+  .tf-v-ablauf { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 96px; align-items: start; }
+  .tf-v-ablauf__kopf { position: sticky; top: 140px; }
+  .tf-v-ablauf__schritte { gap: 64px; }
   .tf-v-band--bew { padding: calc(var(--v-schraege) + 72px) 32px 100px; }
-  .tf-v-bew { grid-template-columns: 220px minmax(0, 1fr); align-items: center; }
   .tf-v-band--faq { padding: calc(var(--v-schraege) + 74px) 32px 110px; }
   .tf-v-faq { grid-template-columns: minmax(0, 695fr) minmax(0, 470fr); column-gap: 84px; align-items: start; max-width: 1376px; margin-inline: auto; }
   .tf-v-faq__kopf { order: 2; }

@@ -453,6 +453,9 @@ export function beitragStyles(p: Post): { styles: StyleRef[]; scripts: ScriptRef
     .filter((s) => !(s.type === 'link' && s.href?.endsWith(`/post-${t.wpId}.css`)))
     .concat([{ type: 'link', href: asset('/css/beitrag.css'), id: 'beitrag-css' }]);
   // Vorlage Leistungsseite (src/lib/vorlage.ts): eigenes Stylesheet
-  if (p.collection === 'blog' && (p as Blog).data.kreise) styles.push({ type: 'link', href: asset('/css/vorlage.css'), id: 'vorlage-css' });
+  if (p.collection === 'blog' && (p as Blog).data.kreise) {
+    styles.push({ type: 'link', href: asset('/wp-content/uploads/trustindex-google-widget.css'), id: 'trustindex-css' });
+    styles.push({ type: 'link', href: asset('/css/vorlage.css'), id: 'vorlage-css' });
+  }
   return { styles, scripts: t.scripts, bodyClass: `${t.bodyClass} tf-einheitlich` };
 }

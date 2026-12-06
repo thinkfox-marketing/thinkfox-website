@@ -1,4 +1,4 @@
-// Vorlage Leistungsseite (src/lib/vorlage.ts): Einblenden beim Scrollen, Bild-Zoom wie auf der Social-Media-Seite,
+// Vorlage Leistungsseite (src/lib/vorlage.ts): Einblenden beim Scrollen, Ablauf-Linie (Bild-Zoom und Projekt-Stapel: nur CSS),
 // Kreise auf dem Handy als 2×2-Auswahl. Ohne JavaScript ist alles sichtbar; „Bewegung reduzieren“ schaltet Animationen ab.
 (() => {
   const seite = document.querySelector('.tf-v');
@@ -44,37 +44,46 @@
 
   if (ruhig || !('IntersectionObserver' in window)) return;
 
-  // --- Einblenden ----------------------------------------------------------------------------------
+  // --- Einblenden: eine Bewegung pro Gruppe, ungleichmäßiger Versatz (Kowalski: nicht wie ein Metronom) ------
   seite.classList.add('tf-v-anim');
-  const ziele = seite.querySelectorAll('[data-tf-einblenden], .tf-v-kreise__eintrag, .tf-v-preise li');
+  const VERSATZ = [0, 90, 160, 210, 250];
+  const ziele = seite.querySelectorAll('[data-tf-einblenden], .tf-v-kreise__eintrag, .tf-v-preise li, .tf-v-ablauf__schritt');
   const io = new IntersectionObserver((eintraege) => eintraege.forEach((e) => {
     if (!e.isIntersecting) return;
     const el = e.target;
     const nr = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
-    el.style.transitionDelay = `${Math.min(nr, 4) * 120}ms`;
+    el.style.transitionDelay = `${VERSATZ[Math.min(nr, VERSATZ.length - 1)]}ms`;
     el.classList.add('tf-v-da');
+    el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
     io.unobserve(el);
   }), { rootMargin: '0px 0px -10% 0px' });
   ziele.forEach((el) => {
-    // Was beim Laden schon sichtbar ist, nicht erst ausblenden
     if (el.getBoundingClientRect().top < innerHeight * 0.9) el.classList.add('tf-v-da');
     else io.observe(el);
   });
 
-  // --- Bild-Zoom: kleiner beim Hereinscrollen, volle Größe in der Mitte -----------------------------
-  const bilder = [...seite.querySelectorAll('[data-tf-zoom]')];
-  if (!bilder.length) return;
+  // --- Ablauf: Linie füllt sich bis zur Bildschirmmitte, erreichte Nummern werden gefüllt ----------------
+  const wege = [...seite.querySelectorAll('.tf-v-ablauf__weg')].map((weg) => ({
+    linie: weg.querySelector('.tf-v-ablauf__linie'),
+    fuellung: weg.querySelector('.tf-v-ablauf__fuellung'),
+    schritte: [...weg.querySelectorAll('.tf-v-ablauf__schritt')],
+  }));
+  if (!wege.length) return;
   let geplant = false;
-  const zoom = () => {
+  const fuellen = () => {
     geplant = false;
-    bilder.forEach((b) => {
-      const r = b.getBoundingClientRect();
-      const p = (innerHeight - r.top) / (innerHeight + r.height); // 0 = unten herein, 1 = oben hinaus
-      if (p < 0 || p > 1) return;
-      const s = p < 0.2 ? 0.85 : p < 0.5 ? 0.85 + (p - 0.2) / 0.3 * 0.15 : 1;
-      b.style.setProperty('--zoom', s.toFixed(3));
+    const mitte = innerHeight * 0.55;
+    wege.forEach(({ linie, fuellung, schritte }) => {
+      const r = linie.getBoundingClientRect();
+      const anteil = Math.min(1, Math.max(0, (mitte - r.top) / r.height));
+      fuellung.style.transform = `scaleY(${anteil.toFixed(3)})`;
+      schritte.forEach((s) => {
+        const nr = s.querySelector('.tf-v-ablauf__nr').getBoundingClientRect();
+        s.classList.toggle('tf-v-erreicht', nr.top + nr.height / 2 <= mitte);
+      });
     });
   };
-  addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(zoom); } }, { passive: true });
-  zoom();
+  addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(fuellen); } }, { passive: true });
+  addEventListener('resize', fuellen, { passive: true });
+  fuellen();
 })();
