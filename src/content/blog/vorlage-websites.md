@@ -12,7 +12,7 @@ platzierung: []
 bild: "/wp-content/uploads/2025/11/website_relaunch_kkd_essen.jpg"
 bildAlt: "Website der KKD GmbH aus Essen auf Laptop und Smartphone"
 einleitung: "Eure Website soll Anfragen und Bewerbungen bringen, nicht nur gut aussehen. Wir planen sie, schreiben die Texte, bauen sie und kümmern uns danach um Technik und Sichtbarkeit."
-seo: {"titel": "Webdesign Nordhessen: Websites für den Mittelstand | thinkfox", "beschreibung": "Webdesign aus Nordhessen: Konzept, Texte, Umsetzung in WordPress, SEO und Wartung aus einer Hand. OnePager ab ca. 2.200 €, Websites ab ca. 5.500 €.", "fokusKeyword": "Webdesign Nordhessen", "lesedauer": "4 Minuten"}
+seo: {"titel": "Webdesign Nordhessen: Websites für den Mittelstand | thinkfox", "beschreibung": "Webdesign aus Nordhessen: Konzept, Texte, Umsetzung in WordPress, SEO und Wartung aus einer Hand. Persönlich betreut aus dem Edertal.", "fokusKeyword": "Webdesign Nordhessen", "lesedauer": "4 Minuten"}
 legacy: false
 kreise:
   titel: "Das gehört bei uns zu einer Website."
@@ -58,21 +58,6 @@ ablauf:
       text: "Gestaltung, Programmierung in WordPress, **Ladezeit, Barrierefreiheit** und Datenschutz."
     - titel: "Start"
       text: "Umzug mit Weiterleitungen, Messung der Anfragen, danach **Wartung** und Weiterentwicklung."
-kosten:
-  dachzeile: "Kosten"
-  titel: "Was kostet eine Website?"
-  text: |
-    Pakete von der Stange haben wir nicht. Nach dem ersten Gespräch bekommt ihr ein Angebot, in dem jeder Posten einzeln steht. Damit ihr wisst, womit ihr rechnen könnt:
-  preise:
-    - was: "OnePager"
-      preis: "ab ca. 2.200 €"
-      hinweis: "eine Seite, klar gegliedert, mit Kontaktweg"
-    - was: "Website mit Unterseiten"
-      preis: "ab ca. 5.500 €"
-      hinweis: "z. B. Leistungen, Referenzen, Karriere"
-  hinweis: "Preise zzgl. MwSt. Texte, Foto und Film, SEO und Sonderfunktionen kommen je nach Umfang dazu."
-  link: "/was-kostet-eine-website/"
-  linkText: "Wofür ihr bezahlt, erklären wir hier"
 faq:
   titel: "Klartext: Eure Fragen, unsere Antworten."
   text: |

@@ -188,7 +188,13 @@ export async function vorlageSeite(p: Blog, cta: { titel: string; text: string; 
   if (ablaufHtml) baender.push({ html: ablaufHtml, label: 'tf-v-ablauf-titel', extra: ' tf-v-band--kreise' });
   if (kostenHtml) baender.push({ html: kostenHtml, label: 'tf-v-kosten-titel', extra: ' tf-v-band--zeile' });
   const bew = bewertungenHtml();
-  if (bew) baender.push({ html: bew, label: 'tf-v-bew-titel', extra: ' tf-v-band--bew' });
+  if (bew) {
+    // Bewertungen stehen wie auf der Social-Media-Seite auf Hellblau (gerade Position). Fiele das Band auf Weiß,
+    // rückt es eine Stelle vor das vorige Band.
+    const b = { html: bew, label: 'tf-v-bew-titel', extra: ' tf-v-band--bew' };
+    if (baender.length % 2 && baender.length > 1) baender.splice(baender.length - 1, 0, b);
+    else baender.push(b);
+  }
 
   let vorher: Farbe = 'weiss';
   const teile = baender.map((b, i) => {
