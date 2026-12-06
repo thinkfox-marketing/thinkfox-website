@@ -34,4 +34,4 @@ Noch Fragen zu „**Virtuelle 360° Rundgänge**: Ein Blick in die Zukunft des M
 
 Melde dich einfach bei uns, wir beraten dich gerne!
 
-[Jetzt 360° Beispiele anschauen](/360-grad-rundgaenge/)
+[Beispiel: 360-Grad-Rundgang im Cine K Korbach](/360-grad-rundgaenge/cine-k-korbach/)

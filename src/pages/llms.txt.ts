@@ -33,7 +33,6 @@ seit ${UNTERNEHMEN.foundingDate}. Sitz in ${a.addressLocality} (Landkreis Waldec
 - [Content-Produktion](${SITE}/professionelle-content-produktion-video-foto-social-media-aus-nordhessen/): Imagefilme, Recruitingfilme, Video-Podcasts, Fotoshootings.
 - [Employer Branding & Recruiting](${SITE}/employer-branding-agentur-recruitingfilm-karriereseite/): Recruitingfilme, Karriereseiten mit Google-Jobs-Anbindung, Arbeitsplätze als 360-Grad-Rundgang, Mitarbeiterfotos und Recruiting-Kampagnen.
 - [Mietstudio](${SITE}/thinkfox-mietstudio-dein-fotostudio-videostudio-nordhessen/): Foto- und Videostudio mit Ausstattung in Edertal.
-- [360-Grad-Rundgänge](${SITE}/360-grad-rundgaenge/): virtuelle Rundgänge für Unternehmen, Tourismus und Recruiting.
 - [Marketing-Ampel](${SITE}/marketing-ampel/): kostenloser Selbsttest zur Einschätzung des eigenen Marketings (Ampel je Bereich).
 - [Werbeagentur Bad Wildungen](${SITE}/werbeagentur-bad-wildungen-thinkfox-marketing-fuer-den-mittelstand/)
 

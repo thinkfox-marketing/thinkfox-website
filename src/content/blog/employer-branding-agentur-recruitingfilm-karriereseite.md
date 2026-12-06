@@ -45,7 +45,7 @@ Für die Nationalparkstadt Waldeck haben wir die [Karriereseite neu konzipiert](
 
 ## Arbeitsplätze in 360 Grad
 
-Wer sich bewirbt, will wissen, wo er morgens ankommt. Im [360-Grad-Rundgang](/360-grad-rundgaenge/) schaut man sich den Arbeitsplatz Raum für Raum an, auf dem Handy wie am Rechner. Bei der Nationalparkstadt Waldeck führt der Rundgang durch die Jobbereiche, dazu kommen Reels für drei Bereiche. Auf der [Website von Wachenfeld Bau](/website-re-design-fuer-wachenfeld-bau/) zeigt eine 360°-Tour alle Arbeitsbereiche.
+Wer sich bewirbt, will wissen, wo er morgens ankommt. Im [360-Grad-Rundgang](/website-re-design-fuer-wachenfeld-bau/) schaut man sich den Arbeitsplatz Raum für Raum an, auf dem Handy wie am Rechner. Bei der Nationalparkstadt Waldeck führt der Rundgang durch die Jobbereiche, dazu kommen Reels für drei Bereiche. Auf der [Website von Wachenfeld Bau](/website-re-design-fuer-wachenfeld-bau/) zeigt eine 360°-Tour alle Arbeitsbereiche.
 
 ## Fotos und ein Auftritt, der zusammenpasst
 

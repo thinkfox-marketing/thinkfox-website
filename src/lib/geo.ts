@@ -71,8 +71,6 @@ const LEISTUNGEN: Record<string, { name: string; serviceType: string }> = {
     { name: 'Content-Produktion: Video, Foto, Social Media', serviceType: 'Video- und Fotoproduktion' },
   '/thinkfox-mietstudio-dein-fotostudio-videostudio-nordhessen/':
     { name: 'Mietstudio für Foto- und Videoproduktionen in Edertal', serviceType: 'Studiovermietung' },
-  '/360-grad-rundgaenge/':
-    { name: '360-Grad-Rundgänge', serviceType: 'Virtuelle Rundgänge' },
   '/werbeagentur-bad-wildungen-thinkfox-marketing-fuer-den-mittelstand/':
     { name: 'Werbeagentur für Bad Wildungen und die Edersee-Region', serviceType: 'Werbeagentur' },
 };
@@ -85,7 +83,6 @@ export const TITEL: Record<string, string> = {
   '/professionelle-websites-fuer-den-mittelstand/': 'Webdesign Nordhessen: Websites für den Mittelstand | thinkfox',
   '/mehr-aufmerksamkeit-und-reichweite-mit-social-media/': 'Social-Media-Agentur für den Mittelstand | thinkfox',
   '/professionelle-content-produktion-video-foto-social-media-aus-nordhessen/': 'Videoproduktion & Imagefilm aus Nordhessen | thinkfox',
-  '/360-grad-rundgaenge/': '360-Grad-Rundgänge erstellen lassen | thinkfox',
   '/thinkfox-mietstudio-dein-fotostudio-videostudio-nordhessen/': 'Foto- & Videostudio mieten in Nordhessen | thinkfox',
   '/deine-externe-marketingabteilung-ganzheitliches-marketing-fuer-den-mittelstand/': 'Externe Marketingabteilung für den Mittelstand | thinkfox',
   '/werbeagentur-bad-wildungen-thinkfox-marketing-fuer-den-mittelstand/': 'Werbeagentur Bad Wildungen | thinkfox marketing',
